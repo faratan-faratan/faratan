@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پوشاک آقایان فراتن | Faratan Menswear</title>
+    <!-- لود فونت فارسی وزیر -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/misc/Farsi-Digits/font-face.css" rel="stylesheet" type="text/css" />
+    
+    <style>
+        /* تنظیمات کلی و رنگ‌بندی */
+        :root {
+            --primary: #0f172a; /* سرمه‌ای تیره - رنگ سازمانی */
+            --accent: #d4af37; /* طلایی مات - برای دکمه‌ها */
+            --light: #f8fafc;
+            --text: #334155;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* هدر و ناوبری */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* بخش قهرمان (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1593030761757-71bd90dbe3e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b5952f;
+            transform: translateY(-2px);
+        }
+
+        /* بخش هوش مصنوعی (AI Stylist) */
+        .ai-section {
+            background: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .ai-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--light);
+            border: 2px dashed var(--primary);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .upload-box {
+            margin: 20px 0;
+        }
+        
+        #ai-result {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #dcfce7;
+            border-radius: 10px;
+            border: 1px solid #16a34a;
+        }
+
+        /* محصولات */
+        .products {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* فوتر */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav ul { display: none; } /* منو همبرگری باید اضافه شود */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر -->
+    <header>
+        <a href="#" class="logo">فراتن | Faratan</a>
+        <nav>
+            <ul>
+                <li><a href="#home">خانه</a></li>
+                <li><a href="#products">محصولات</a></li>
+                <li><a href="#ai-stylist">استایلیست هوشمند</a></li>
+                <li><a href="#contact">تماس با ما</a></li>
+            </ul>
+        </nav>
+        <a href="#products" class="btn" style="padding: 8px 20px; font-size: 0.9rem;">فروشگاه</a>
+    </header>
+
+    <!-- بخش اصلی (Hero) -->
+    <section class="hero" id="home">
+        <h1>اصالت در جزئیات است</h1>
+        <p>تولیدکننده برتر کت‌وشلوارهای اداری، مجلسی و دیپلمات در مشهد. تلفیقی از هنر خیاطی سنتی و تکنولوژی مدرن.</p>
+        <a href="#ai-stylist" class="btn">تست هوشمند رنگ لباس 🤖</a>
+    </section>
+
+    <!-- بخش هوش مصنوعی -->
+    <section class="ai-section" id="ai-stylist">
+        <h2 class="section-title">✨ استایلیست شخصی شما</h2>
+        <p>نمی‌دانید چه رنگی به پوست شما می‌آید؟ عکس خود را آپلود کنید تا هوش مصنوعی فراتن به شما بگوید!</p>
+        
+        <div class="ai-container">
+            <div class="upload-box">
+                <input type="file" id="userPhoto" accept="image/*" style="display: none;" onchange="previewFile()">
+                <label for="userPhoto" class="btn" style="background: #cbd5e1; color: #333;">📷 انتخاب عکس چهره</label>
+                <p id="fileName" style="margin-top: 10px; font-size: 0.9rem; color: #666;"></p>
+            </div>
+            <button class="btn" onclick="simulateAI()">آنالیز استایل من</button>
+
+            <div id="ai-result">
+                <h3>نتیجه آنالیز:</h3>
+                <p id="ai-text">در حال پردازش...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- محصولات -->
+    <section class="products" id="products">
+        <h2 class="section-title">کلکسیون جدید فراتن</h2>
+        <div class="grid">
+            <!-- محصول ۱ -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1594938298603-c8148c47e356?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="کت شلوار سرمه ای">
+                <div class="card-content">
+                    <h3>کت تک یقه دیپلمات</h3>
+                    <span class="price">1,۸۰۰,۰۰۰ تومان</span>
+                    <a href="#" class="btn" style="display:block; width: fit-content; margin: 0 auto;">خرید آنلاین</a>
+                </div>
+            </div>
+            <!-- محصول ۲ -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="کت شلوار اداری">
+                <div class="card-content">
+                    <h3>ست کامل اداری فاستونی</h3>
+                    <span class="price">۶,۲۰۰,۰۰۰ تومان</span>
+                    <a href="#" class="btn" style="display:block; width: fit-content; margin: 0 auto;">خرید آنلاین</a>
+                </div>
+            </div>
+            <!-- محصول ۳ -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1617137968427-85924c809a10?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="کت شلوار دامادی">
+                <div class="card-content">
+                    <h3>کت شلوار مجلسی (دامادی)</h3>
+                    <span class="price">۸,۵۰۰,۰۰۰ تومان</span>
+                    <a href="#" class="btn" style="display:block; width: fit-content; margin: 0 auto;">خرید آنلاین</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer id="contact">
+        <h3>فروشگاه فراتن مشهد</h3>
+        <p>آدرس: مشهد، خیابان شهیدکامیاب .بین کامیاب 60 و 62 | تلفن: 05137266060</p>
+        <p>© 2025 تمامی حقوق محفوظ است.</p>
+    </footer>
+
+    <!-- جاوااسکریپت (شبیه‌سازی عملکرد) -->
+    <script>
+        function previewFile() {
+            const file = document.getElementById('userPhoto').files[0];
+            if(file) {
+                document.getElementById('fileName').innerText = "عکس انتخاب شد: " + file.name;
+            }
+        }
+
+        function simulateAI() {
+            const resultBox = document.getElementById('ai-result');
+            const text = document.getElementById('ai-text');
+            const file = document.getElementById('userPhoto').files[0];
+
+            if(!file) {
+                alert("لطفا ابتدا یک عکس انتخاب کنید!");
+                return;
+            }
+
+            // نمایش حالت لودینگ
+            resultBox.style.display = 'block';
+            text.innerText = "⏳ در حال اتصال به سرور هوش مصنوعی فراتن...";
+            
+            // شبیه‌سازی تاخیر سرور (2 ثانیه)
+            setTimeout(() => {
+                text.innerHTML = `
+                    <strong>✅ آنالیز موفق:</strong><br>
+                    پوست شما تِن <strong>گرم</strong> دارد.<br>
+                    پیشنهاد ما: <span style="color: navy; font-weight:bold;">کت سرمه‌ای دیپلمات</span> برای تضاد رنگی عالی.
+                `;
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
